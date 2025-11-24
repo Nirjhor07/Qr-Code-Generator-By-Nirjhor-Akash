@@ -1,0 +1,57 @@
+/* Spline 3D Scene Loader Styles */
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-bottom-color: #667eea;
+    border-radius: 50%;
+    display: inline-block;
+    animation: loaderRotation 1s linear infinite;
+}
+
+@keyframes loaderRotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Enhanced 3D Background Effect */
+#spline-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(102, 126, 234, 0.3) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Fade-in animation for 3D scene */
+@keyframes splineFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.4;
+    }
+}
+
+#spline-background {
+    animation: splineFadeIn 2s ease-out forwards;
+}
+
+/* Responsive 3D Background */
+@media (max-width: 768px) {
+    #spline-background {
+        opacity: 0.2 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #spline-background {
+        display: none !important; /* Hide 3D on very small screens for performance */
+    }
+}

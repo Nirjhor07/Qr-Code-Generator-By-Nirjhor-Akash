@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Static & Never Expiring</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="spline-loader.css">
+    <!-- Spline 3D Viewer -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.75/build/spline-viewer.js"></script>
+</head>
+<body>
+    <!-- 3D Background Scene -->
+    <div id="spline-background">
+        <spline-viewer 
+            loading-anim-type="spinner-small-light"
+            url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode">
+        </spline-viewer>
+    </div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔲 QR Code Generator by Nirjhor Akash</h1>
+            <p>Create static, never-expiring QR codes instantly</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section card">
+                <h2>Create Your QR Code</h2>
+                
+                <!-- QR Type Selection -->
+                <div class="form-group">
+                    <label for="qrType">QR Code Type</label>
+                    <select id="qrType" class="form-control">
+                        <option value="url">URL / Website Link</option>
+                        <option value="text">Plain Text / Company Name</option>
+                        <option value="vcard">V-Card (Contact)</option>
+                        <option value="location">Google Maps Location</option>
+                        <option value="business">Business Card</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Form Container -->
+                <div id="dynamicForm"></div>
+
+                <!-- Logo Upload -->
+                <div class="form-group">
+                    <label for="logoUpload">Upload Logo (Optional)</label>
+                    <input type="file" id="logoUpload" accept="image/*" class="form-control">
+                    <div id="logoPreview" class="image-preview"></div>
+                </div>
+
+            
+
+                <!-- QR Customization -->
+                <div class="customization-section">
+                    <h3>Customize QR Code</h3>
+                    <div class="color-controls">
+                        <div class="form-group">
+                            <label for="qrColor">QR Color</label>
+                            <input type="color" id="qrColor" value="#000000" class="color-picker">
+                        </div>
+                        <div class="form-group">
+                            <label for="bgColor">Background Color</label>
+                            <input type="color" id="bgColor" value="#ffffff" class="color-picker">
+                        </div>
+                        <div class="form-group">
+                            <label for="qrSize">Size (px)</label>
+                            <input type="number" id="qrSize" value="300" min="200" max="1000" step="50" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generateBtn" class="btn btn-primary">Generate QR Code</button>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section card">
+                <h2>QR Code Preview</h2>
+                
+                <!-- QR Display -->
+                <div id="qrPreview" class="qr-display">
+                    <p class="placeholder-text">Your QR code will appear here</p>
+                </div>
+
+                <!-- Download Buttons -->
+                <div id="downloadSection" class="download-section" style="display: none;">
+                    <button id="downloadPNG" class="btn btn-success">📥 Download PNG</button>
+                    <button id="downloadSVG" class="btn btn-success">📥 Download SVG</button>
+                    <button id="saveConfig" class="btn btn-secondary">💾 Save Configuration</button>
+                </div>
+
+                <!-- Data Preview -->
+                <div id="dataPreview" class="data-preview" style="display: none;">
+                    <h3>Encoded Data:</h3>
+                    <div id="encodedData"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>All QR codes are generated locally in your browser. No data is sent to any server.</p>
+            <p>✨ Static QR codes - never expire!</p>
+        </footer>
+    </div>
+
+    <!-- Include QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="app.js?v=20251124-unlock-colors"></script>
+</body>
+</html>
